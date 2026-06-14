@@ -495,7 +495,114 @@ paths:
         '400':
           description: Bad request 
         '404':
-          description: Book not found                                     
+          description: Book not found
+
+
+  /add_citation:
+    post:
+      tags:
+         - Citation
+      summary: Add a new citation
+      description: Creates a new citation entry on the platform
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                book_id:
+                  type: string
+                  default: "64b47b16d22c480000000000"
+                body:
+                  type: string
+                  default: "This is a sample citation text."
+              required:
+                - book_id
+                - body 
+      responses:
+        '201':
+          description: Added new Citation 
+        '400':
+          description: Bad request
+
+  /update_citation/{id}:
+    put:  
+      tags:
+         - Citation
+      summary: Update a citation
+      description: Updates the details of a specific citation by its ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: The ID of the citation to update
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                book_id:
+                  type: string
+                  default: "64b47b16d22c480000000000"
+                body:
+                  type: string
+                  default: "This is a sample citation text."
+              required:
+                - book_id
+                - body 
+      responses:
+        '200':
+          description: Updated Citation  
+        '400':
+          description: Bad request 
+        '404':
+          description: Citation not found
+
+  /delete_citation/{id}:
+    delete:
+      tags:
+         - Citation
+      summary: Delete a citation
+      description: Deletes a specific citation by its ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: The ID of the citation to delete
+      responses:
+        '200':
+          description: Deleted Citation  
+        '400':
+          description: Bad request 
+        '404':
+          description: Citation not found
+
+
+  /like/{id}:
+    post:
+      tags:
+         - Like
+      summary: Like a book
+      description: Likes a specific book by its ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: The ID of the book to like
+      responses:
+        '200':
+          description: Liked successfully  
+        '400':
+          description: Bad request                
 
 
                                       
